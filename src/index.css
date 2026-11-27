@@ -1,0 +1,202 @@
+@import "../styles/globals.css";
+
+@layer base {
+  :root {
+    @apply font-sans;
+  }
+
+  body {
+    @apply m-0 min-w-[320px] bg-background text-foreground;
+  }
+}
+
+/* Typography for the contenteditable pane; Tailwind's preflight resets all of this. */
+.rich {
+  position: relative;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.rich > :first-child {
+  margin-top: 0;
+}
+
+.rich h1,
+.rich h2,
+.rich h3,
+.rich h4,
+.rich h5,
+.rich h6 {
+  font-weight: 650;
+  line-height: 1.25;
+  margin: 1.4em 0 0.5em;
+}
+
+.rich h1 {
+  font-size: 1.9em;
+}
+.rich h2 {
+  font-size: 1.5em;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.25em;
+}
+.rich h3 {
+  font-size: 1.25em;
+}
+.rich h4 {
+  font-size: 1.1em;
+}
+.rich h5,
+.rich h6 {
+  font-size: 1em;
+}
+
+.rich p,
+.rich ul,
+.rich ol,
+.rich blockquote,
+.rich pre,
+.rich table,
+.rich details,
+.rich dl {
+  margin: 0 0 1em;
+}
+
+.rich ul {
+  list-style: disc;
+  padding-left: 1.6em;
+}
+.rich ol {
+  list-style: decimal;
+  padding-left: 1.6em;
+}
+.rich li > ul,
+.rich li > ol {
+  margin: 0.25em 0 0;
+}
+.rich li:has(> input[type="checkbox"]) {
+  list-style: none;
+  margin-left: -1.3em;
+}
+.rich input[type="checkbox"] {
+  margin-right: 0.4em;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+.rich-readonly input[type="checkbox"] {
+  pointer-events: none;
+}
+
+.rich blockquote {
+  border-left: 3px solid var(--border);
+  padding-left: 1em;
+  color: var(--muted-foreground);
+}
+
+.rich a {
+  color: oklch(0.55 0.2 260);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.dark .rich a {
+  color: oklch(0.75 0.14 260);
+}
+
+.rich code {
+  background: var(--muted);
+  border-radius: 4px;
+  padding: 0.15em 0.35em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.88em;
+}
+.rich pre {
+  background: var(--muted);
+  border-radius: 8px;
+  padding: 0.9em 1em;
+  overflow-x: auto;
+}
+.rich pre code {
+  background: none;
+  padding: 0;
+}
+
+.rich mark {
+  background: oklch(0.9 0.15 95);
+  color: inherit;
+  border-radius: 2px;
+  padding: 0 0.15em;
+}
+.dark .rich mark {
+  background: oklch(0.5 0.12 95);
+}
+.rich kbd {
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  padding: 0.05em 0.4em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.85em;
+}
+.rich sub {
+  vertical-align: sub;
+  font-size: 0.75em;
+}
+.rich sup {
+  vertical-align: super;
+  font-size: 0.75em;
+}
+
+.rich hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 1.5em 0;
+}
+
+.rich img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.rich table {
+  border-collapse: collapse;
+  display: block;
+  overflow-x: auto;
+}
+.rich th,
+.rich td {
+  border: 1px solid var(--border);
+  padding: 0.4em 0.8em;
+  min-width: 3em;
+}
+.rich th {
+  background: var(--muted);
+  font-weight: 600;
+}
+.rich th[align="center"],
+.rich td[align="center"] {
+  text-align: center;
+}
+.rich th[align="right"],
+.rich td[align="right"] {
+  text-align: right;
+}
+
+.rich summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.rich .footnotes {
+  border-top: 1px solid var(--border);
+  margin-top: 2em;
+  font-size: 0.9em;
+}
+.rich .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}

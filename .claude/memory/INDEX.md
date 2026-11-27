@@ -1,0 +1,2 @@
+- [gotchas/](gotchas/INDEX.md) — failure modes and how to avoid them. tags: dompurify, jsdom, tests
+- [project/](project/INDEX.md) — decisions and architecture not visible in code. tags: build, prerender, hydrate

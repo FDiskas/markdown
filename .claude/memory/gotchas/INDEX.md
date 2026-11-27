@@ -1,0 +1,1 @@
+- [dompurify-needs-jsdom](dompurify-needs-jsdom.md) — DOMPurify breaks under happy-dom; use global-jsdom in tests and build. tags: dompurify, jsdom, tests
