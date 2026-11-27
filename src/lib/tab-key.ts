@@ -1,11 +1,11 @@
+import { closestToSelection } from "./selection";
+
 export interface TabKeyPress {
   shiftKey: boolean;
 }
 
 function enclosingElement(editor: HTMLElement, selector: string): HTMLElement | null {
-  const anchor = window.getSelection()?.anchorNode;
-  const origin = anchor instanceof Element ? anchor : anchor?.parentElement;
-  const match = origin?.closest<HTMLElement>(selector) ?? null;
+  const match = closestToSelection(selector);
   return match && editor.contains(match) ? match : null;
 }
 

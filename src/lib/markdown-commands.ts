@@ -5,6 +5,8 @@ const TASK_PREFIX = /^[-*+] \[[ xX]\] /;
 const BULLET_PREFIX = /^[-*+] (?!\[[ xX]\] )/;
 const NUMBERED_PREFIX = /^\d+[.)] /;
 const QUOTE_PREFIX = /^> /;
+const FOOTNOTE_LABEL = /\[\^([^\]\s]+)\]/g;
+const FOOTNOTE_DEFINITION_LINE = /^\[\^[^\]\s]+\]:/;
 const DEFAULT_TABLE_SIZE = { columns: 3, rows: 2 } as const;
 
 export interface TextState {
@@ -175,6 +177,26 @@ function tableBlock(): BlockContent {
   return { text, selectFrom: text.length, selectTo: text.length };
 }
 
+function nextFootnoteLabel(markdown: string): string {
+  const used = new Set(Array.from(markdown.matchAll(FOOTNOTE_LABEL), match => match[1]));
+  let label = 1;
+  while (used.has(String(label))) label += 1;
+  return String(label);
+}
+
+/** Puts a reference after the selection, adds its definition at the end, and moves the caret there. */
+const footnote: MarkdownCommand = ({ value, selectionEnd }) => {
+  const label = nextFootnoteLabel(value);
+  const body = value.trimEnd();
+  const referenceAt = Math.min(selectionEnd, body.length);
+  const lastLine = body.slice(body.lastIndexOf("\n") + 1);
+  const separator = FOOTNOTE_DEFINITION_LINE.test(lastLine) ? "\n" : "\n\n";
+
+  const text = `[^${label}]${body.slice(referenceAt)}${separator}[^${label}]: `;
+  const caret = referenceAt + text.length;
+  return edit({ from: referenceAt, to: value.length }, text, { from: caret, to: caret });
+};
+
 export const markdownCommands = {
   bold: wrapInline("**"),
   italic: wrapInline("*"),
@@ -196,4 +218,5 @@ export const markdownCommands = {
   table: atSelectionEnd(insertBlock(tableBlock)),
   link: linkLike("", "link text"),
   image: linkLike("!", "alt text"),
+  footnote,
 } satisfies Record<string, MarkdownCommand>;

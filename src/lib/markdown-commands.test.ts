@@ -190,3 +190,41 @@ describe("blocks", () => {
     expect(run(markdownCommands.table, "‹›")).toBe(`${table}‹›\n`);
   });
 });
+
+describe("footnote", () => {
+  test("adds a reference after the caret and a definition at the end", () => {
+    expect(run(markdownCommands.footnote, "a‹› b")).toBe("a[^1] b\n\n[^1]: ‹›");
+  });
+
+  test("puts the reference after a selection", () => {
+    expect(run(markdownCommands.footnote, "‹a› b")).toBe("a[^1] b\n\n[^1]: ‹›");
+  });
+
+  test("uses the next free number", () => {
+    expect(run(markdownCommands.footnote, "a[^1] b‹›\n\n[^1]: one")).toBe("a[^1] b[^2]\n\n[^1]: one\n[^2]: ‹›");
+  });
+
+  test("fills a gap in the numbers", () => {
+    expect(run(markdownCommands.footnote, "a[^2]‹›\n\n[^2]: two")).toBe("a[^2][^1]\n\n[^2]: two\n[^1]: ‹›");
+  });
+
+  test("named labels do not take a number", () => {
+    expect(run(markdownCommands.footnote, "a[^note]‹›\n\n[^note]: n")).toBe("a[^note][^1]\n\n[^note]: n\n[^1]: ‹›");
+  });
+
+  test("a document that ends in other text gets a blank line before the definition", () => {
+    expect(run(markdownCommands.footnote, "‹›a\n\nlast")).toBe("[^1]a\n\nlast\n\n[^1]: ‹›");
+  });
+
+  test("trailing blank lines are replaced by a single separator", () => {
+    expect(run(markdownCommands.footnote, "a‹›\n\n\n")).toBe("a[^1]\n\n[^1]: ‹›");
+  });
+
+  test("works in an empty document", () => {
+    expect(run(markdownCommands.footnote, "‹›")).toBe("[^1]\n\n[^1]: ‹›");
+  });
+
+  test("a caret in the trailing blank lines puts the reference after the last text", () => {
+    expect(run(markdownCommands.footnote, "a\n\n‹›")).toBe("a[^1]\n\n[^1]: ‹›");
+  });
+});

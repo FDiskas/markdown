@@ -1,4 +1,5 @@
 import { escapeHtml } from "./escape-html";
+import { insertFootnote } from "./footnotes";
 
 const DEFAULT_TABLE_SIZE = { columns: 3, rows: 2 } as const;
 
@@ -43,6 +44,7 @@ export const editorCommands = {
   taskList: () => insertHtml('<ul><li><input type="checkbox"> task</li></ul>'),
   horizontalRule: () => document.execCommand("insertHorizontalRule"),
   table: () => insertHtml(tableHtml(DEFAULT_TABLE_SIZE)),
+  footnote: insertFootnote,
   link: () => {
     const url = window.prompt("Link URL");
     if (url) document.execCommand("createLink", false, url);

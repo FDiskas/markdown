@@ -1,4 +1,5 @@
 import {
+  Asterisk,
   Bold,
   Code,
   Heading1,
@@ -59,6 +60,7 @@ const TOOLBAR_GROUPS: ToolbarItem<MarkdownToolbarCommand>[][] = [
     { label: "Link", icon: Link, command: markdownCommands.link },
     { label: "Image", icon: Image, command: markdownCommands.image },
     { label: "Table", icon: Table, command: markdownCommands.table },
+    { label: "Footnote", icon: Asterisk, command: markdownCommands.footnote },
     { label: "Horizontal rule", icon: Minus, command: markdownCommands.horizontalRule },
   ],
 ];

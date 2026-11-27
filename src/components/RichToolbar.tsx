@@ -1,4 +1,5 @@
 import {
+  Asterisk,
   Bold,
   Code,
   Eraser,
@@ -58,6 +59,7 @@ const TOOLBAR_GROUPS: ToolbarItem<EditorCommand>[][] = [
     { label: "Link", icon: Link, command: editorCommands.link },
     { label: "Image", icon: Image, command: editorCommands.image },
     { label: "Table", icon: Table, command: editorCommands.table },
+    { label: "Footnote", icon: Asterisk, command: editorCommands.footnote },
     { label: "Horizontal rule", icon: Minus, command: editorCommands.horizontalRule },
   ],
 ];
