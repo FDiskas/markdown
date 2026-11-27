@@ -12,6 +12,8 @@ import { markdownToHtml } from "@/lib/markdown-to-html";
 import { syncScrollPosition } from "@/lib/scroll-sync";
 import { SAMPLE_MARKDOWN } from "@/lib/sample-markdown";
 
+const GITHUB_URL = "https://github.com/FDiskas/markdown";
+
 function countWords(text: string): number {
   return text.trim() === "" ? 0 : text.trim().split(/\s+/).length;
 }
@@ -93,7 +95,10 @@ export function App() {
       <footer className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 text-xs text-muted-foreground">
         <p>
           Markdown converts rich text to Markdown and back as you type. Paste from Google Docs, Word or the web, or write
-          Markdown. Everything runs in your browser and is saved only in its local storage.
+          Markdown. Everything runs in your browser and is saved only in its local storage.{" "}
+          <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-foreground">
+            View on GitHub
+          </a>
         </p>
         <p className="shrink-0">
           {countWords(markdown)} words · {markdown.length} characters
