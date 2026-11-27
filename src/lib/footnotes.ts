@@ -49,20 +49,13 @@ function createDefinition(label: string): HTMLLIElement {
   return definition;
 }
 
-/** Numbers the references in reading order and lists the definitions in the same order, like the converter does. */
-function arrangeFootnotes(editor: HTMLElement, list: HTMLOListElement): void {
-  const references = referencesIn(editor);
-  references.forEach((reference, index) => {
-    reference.textContent = String(index + 1);
-  });
-
-  const rank = (definition: Element) => {
-    const index = references.findIndex(reference => `${DEFINITION_ID_PREFIX}${labelOfReference(reference)}` === definition.id);
-    return index === -1 ? references.length : index;
-  };
-  const current = Array.from(list.children);
-  const sorted = [...current].sort((a, b) => rank(a) - rank(b));
-  if (sorted.some((definition, index) => definition !== current[index])) list.append(...sorted);
+/** Shows each reference with the position of its definition, so the numbers match the list below the text. */
+function numberReferences(editor: HTMLElement, list: HTMLOListElement): void {
+  const definitionIds = Array.from(list.children, definition => definition.id);
+  for (const reference of referencesIn(editor)) {
+    const position = definitionIds.indexOf(`${DEFINITION_ID_PREFIX}${labelOfReference(reference)}`);
+    if (position !== -1) reference.textContent = String(position + 1);
+  }
 }
 
 /** Adds an empty definition for the label and returns the paragraph where its text is typed. */
@@ -70,7 +63,7 @@ export function addFootnoteDefinition(editor: HTMLElement, label: string): HTMLE
   const list = definitionList(editor);
   const definition = createDefinition(label);
   list.append(definition);
-  arrangeFootnotes(editor, list);
+  numberReferences(editor, list);
   return definition.querySelector("p") as HTMLElement;
 }
 

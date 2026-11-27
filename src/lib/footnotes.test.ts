@@ -36,6 +36,12 @@ function stubInsertHtml(): void {
   };
 }
 
+function mountEditorWithReferenceInsertedFirst(): void {
+  mountEditor(markdownToHtml("a[^1] b[^2]\n\n[^1]: x\n\n[^2]: y"));
+  const reference = '<sup><a id="footnote-ref-3" href="#footnote-3" data-footnote-ref="">3</a></sup>';
+  editor.querySelector("p")?.insertAdjacentHTML("afterbegin", reference);
+}
+
 function referenceLabels(): string[] {
   return Array.from(editor.querySelectorAll("a[data-footnote-ref]"), reference => reference.textContent ?? "");
 }
@@ -83,18 +89,16 @@ describe("addFootnoteDefinition", () => {
     expect(editor.querySelectorAll("section[data-footnotes]")).toHaveLength(1);
   });
 
-  test("lists definitions in the order of their references", () => {
-    mountEditor(markdownToHtml("a[^1] b[^2]\n\n[^1]: x\n\n[^2]: y"));
-    editor.querySelector("p")?.insertAdjacentHTML("afterbegin", '<sup><a id="footnote-ref-3" href="#footnote-3" data-footnote-ref="">3</a></sup>');
+  test("adds the new definition as the last one, even when its reference comes first", () => {
+    mountEditorWithReferenceInsertedFirst();
     addFootnoteDefinition(editor, "3");
-    expect(definitionIds()).toEqual(["footnote-3", "footnote-1", "footnote-2"]);
+    expect(definitionIds()).toEqual(["footnote-1", "footnote-2", "footnote-3"]);
   });
 
-  test("numbers the references in reading order", () => {
-    mountEditor(markdownToHtml("a[^1] b[^2]\n\n[^1]: x\n\n[^2]: y"));
-    editor.querySelector("p")?.insertAdjacentHTML("afterbegin", '<sup><a id="footnote-ref-3" href="#footnote-3" data-footnote-ref="">3</a></sup>');
+  test("numbers each reference with the position of its definition", () => {
+    mountEditorWithReferenceInsertedFirst();
     addFootnoteDefinition(editor, "3");
-    expect(referenceLabels()).toEqual(["1", "2", "3"]);
+    expect(referenceLabels()).toEqual(["3", "1", "2"]);
   });
 
   test("returns the paragraph for the note text", () => {
