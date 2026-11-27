@@ -1,10 +1,8 @@
+import { escapeHtml } from "./escape-html";
+
 const DEFAULT_TABLE_SIZE = { columns: 3, rows: 2 } as const;
 
 export type EditorCommand = () => void;
-
-function escapeHtml(text: string): string {
-  return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-}
 
 function selectedText(): string {
   return window.getSelection()?.toString() ?? "";

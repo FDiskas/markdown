@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState, type ClipboardEvent, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type ClipboardEvent, type KeyboardEvent, type MouseEvent } from "react";
 import { RichToolbar } from "@/components/RichToolbar";
 import { clipboardHtmlToCleanHtml, plainTextToHtml } from "@/lib/clipboard";
 import type { EditorCommand } from "@/lib/editor-commands";
 import { htmlToMarkdown } from "@/lib/html-to-markdown";
 import { markdownToHtml } from "@/lib/markdown-to-html";
 import { syncScrollProps } from "@/lib/scroll-sync";
+import { handleTabKey } from "@/lib/tab-key";
 
 interface RichEditorProps {
   markdown: string;
@@ -64,6 +65,14 @@ export function RichEditor({ markdown, onMarkdownChange, isReadOnly }: RichEdito
     emitMarkdown();
   }
 
+  function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.key !== "Tab" || !editorRef.current) return;
+    if (!handleTabKey(event, editorRef.current)) return;
+
+    event.preventDefault();
+    emitMarkdown();
+  }
+
   function handleClick(event: MouseEvent<HTMLDivElement>) {
     if (isCheckbox(event.target)) emitMarkdown();
   }
@@ -83,6 +92,7 @@ export function RichEditor({ markdown, onMarkdownChange, isReadOnly }: RichEdito
         {...syncScrollProps}
         onInput={emitMarkdown}
         onPaste={handlePaste}
+        onKeyDown={handleKeyDown}
         onClick={handleClick}
         dangerouslySetInnerHTML={{ __html: initialHtml }}
       />

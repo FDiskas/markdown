@@ -22,18 +22,11 @@ import {
   Table,
   Underline,
   Undo2,
-  type LucideIcon,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { FormattingToolbar, type ToolbarItem } from "@/components/FormattingToolbar";
 import { editorCommands, type EditorCommand } from "@/lib/editor-commands";
 
-interface ToolbarItem {
-  label: string;
-  icon: LucideIcon;
-  command: EditorCommand;
-}
-
-const TOOLBAR_GROUPS: ToolbarItem[][] = [
+const TOOLBAR_GROUPS: ToolbarItem<EditorCommand>[][] = [
   [
     { label: "Undo", icon: Undo2, command: editorCommands.undo },
     { label: "Redo", icon: Redo2, command: editorCommands.redo },
@@ -74,26 +67,5 @@ interface RichToolbarProps {
 }
 
 export function RichToolbar({ onCommand }: RichToolbarProps) {
-  return (
-    <div role="toolbar" aria-label="Formatting" className="flex flex-wrap items-center gap-x-1 gap-y-1 border-b px-2 py-1.5">
-      {TOOLBAR_GROUPS.map((group, groupIndex) => (
-        <div key={groupIndex} className="flex items-center gap-0.5 [&:not(:last-child)]:border-r [&:not(:last-child)]:pr-1">
-          {group.map(({ label, icon: Icon, command }) => (
-            <Button
-              key={label}
-              type="button"
-              variant="ghost"
-              size="icon-sm"
-              title={label}
-              aria-label={label}
-              onMouseDown={event => event.preventDefault()}
-              onClick={() => onCommand(command)}
-            >
-              <Icon />
-            </Button>
-          ))}
-        </div>
-      ))}
-    </div>
-  );
+  return <FormattingToolbar groups={TOOLBAR_GROUPS} onCommand={onCommand} />;
 }

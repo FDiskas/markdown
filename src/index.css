@@ -200,3 +200,116 @@
   overflow: hidden;
   clip: rect(0 0 0 0);
 }
+
+/*
+ * Markdown pane: a highlighted <pre> sits behind a transparent <textarea>. Both layers must have identical
+ * text metrics and the same scrollbar gutter, or the colours drift away from the characters.
+ */
+.md-layer {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 1rem;
+  border: 0;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: 0.875rem;
+  line-height: 1.625;
+  letter-spacing: normal;
+  tab-size: 2;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  scrollbar-gutter: stable;
+}
+
+.md-highlight {
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--foreground);
+}
+
+.md-input {
+  overflow: auto;
+  color: transparent;
+  caret-color: var(--foreground);
+}
+
+.md-input::placeholder {
+  color: var(--muted-foreground);
+}
+
+.md-marker {
+  color: var(--md-marker);
+}
+
+.md-heading,
+.md-heading .md-marker {
+  color: var(--md-heading);
+}
+
+.md-bold {
+  color: var(--md-bold);
+}
+
+.md-italic {
+  color: var(--md-italic);
+}
+
+.md-strike {
+  color: var(--md-marker);
+  text-decoration: line-through;
+}
+
+.md-code,
+.md-code-block {
+  color: var(--md-code);
+}
+
+.md-link-text {
+  color: var(--md-link);
+}
+
+.md-link-target {
+  color: var(--md-marker);
+  text-decoration: underline;
+}
+
+.md-list,
+.md-task,
+.md-footnote {
+  color: var(--md-list);
+}
+
+.md-quote {
+  color: var(--md-quote);
+}
+
+.md-html {
+  color: var(--md-html);
+}
+
+:root {
+  --md-marker: oklch(0.62 0.02 260);
+  --md-heading: oklch(0.45 0.18 260);
+  --md-bold: oklch(0.45 0.16 40);
+  --md-italic: oklch(0.45 0.14 300);
+  --md-code: oklch(0.48 0.15 150);
+  --md-link: oklch(0.48 0.17 235);
+  --md-list: oklch(0.55 0.17 30);
+  --md-quote: oklch(0.5 0.04 260);
+  --md-html: oklch(0.5 0.15 340);
+}
+
+.dark {
+  --md-marker: oklch(0.58 0.02 260);
+  --md-heading: oklch(0.78 0.13 260);
+  --md-bold: oklch(0.8 0.12 60);
+  --md-italic: oklch(0.8 0.11 300);
+  --md-code: oklch(0.8 0.13 150);
+  --md-link: oklch(0.78 0.12 235);
+  --md-list: oklch(0.78 0.13 30);
+  --md-quote: oklch(0.7 0.04 260);
+  --md-html: oklch(0.78 0.12 340);
+}
