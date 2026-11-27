@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const THEME_STORAGE_KEY = "warkdown-theme";
+const THEME_STORAGE_KEY = "markdown-theme";
 
 function storeTheme(theme: "dark" | "light"): void {
   try {

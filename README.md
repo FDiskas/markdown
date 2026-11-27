@@ -1,4 +1,4 @@
-# Warkdown
+# Markdown
 
 Paste rich text, get Markdown. Type Markdown, get rich text. Both panes update live as you type.
 

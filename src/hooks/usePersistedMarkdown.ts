@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const MARKDOWN_STORAGE_KEY = "warkdown-markdown";
+const MARKDOWN_STORAGE_KEY = "markdown-markdown";
 
 function readStoredMarkdown(): string | null {
   try {

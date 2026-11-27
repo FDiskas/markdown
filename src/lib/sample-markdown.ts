@@ -1,4 +1,4 @@
-export const SAMPLE_MARKDOWN = `# Warkdown
+export const SAMPLE_MARKDOWN = `# Markdown
 
 Edit **either side** — the other one updates *as you type*. Paste rich text from Google Docs, Word or a web page into the left pane to get Markdown instantly.
 

@@ -51,7 +51,7 @@ export function App() {
       <header className="flex flex-wrap items-center justify-between gap-2">
         <h1 className="flex items-center gap-2 text-lg font-semibold tracking-tight">
           <FileText className="size-5" aria-hidden />
-          Warkdown
+          Markdown
           <span className="hidden text-sm font-normal text-muted-foreground sm:inline">rich text ⇄ Markdown, live</span>
         </h1>
         <div className="flex flex-wrap items-center gap-2">
@@ -92,7 +92,7 @@ export function App() {
 
       <footer className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 text-xs text-muted-foreground">
         <p>
-          Warkdown converts rich text to Markdown and back as you type. Paste from Google Docs, Word or the web, or write
+          Markdown converts rich text to Markdown and back as you type. Paste from Google Docs, Word or the web, or write
           Markdown. Everything runs in your browser and is saved only in its local storage.
         </p>
         <p className="shrink-0">
