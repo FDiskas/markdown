@@ -11,6 +11,12 @@ horizontal rules, footnotes, line breaks, and inline HTML for `<mark>`, `<u>`, `
 Pasting from Google Docs, Word or web pages is cleaned up first (styled spans become real bold/italic, empty
 paragraphs and non-breaking spaces are dropped). Pasting rich text into the Markdown pane converts it too.
 
+## Sharing
+
+**Share** copies a link with the whole document compressed into the URL fragment (`#doc=…`). Fragments are never
+sent to a server, so nothing is uploaded. Opening a link loads that document without overwriting the reader's saved
+one; it is saved only once they edit it. Very long documents make very long links, which some chat apps truncate.
+
 ## Commands
 
 ```bash

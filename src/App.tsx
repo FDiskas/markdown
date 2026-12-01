@@ -4,6 +4,7 @@ import { CopyButton } from "@/components/CopyButton";
 import { MarkdownEditor } from "@/components/MarkdownEditor";
 import { MarkdownPreview } from "@/components/MarkdownPreview";
 import { RichEditor } from "@/components/RichEditor";
+import { ShareButton } from "@/components/ShareButton";
 import { Button } from "@/components/ui/button";
 import { usePersistedMarkdown } from "@/hooks/usePersistedMarkdown";
 import { useTheme } from "@/hooks/useTheme";
@@ -60,6 +61,7 @@ export function App() {
           <Button type="button" variant="outline" size="sm" onClick={() => setMarkdown("")}>
             Clear
           </Button>
+          <ShareButton markdown={markdown} />
           <Button type="button" variant={isPreview ? "default" : "outline"} size="sm" aria-pressed={isPreview} onClick={() => setIsPreview(!isPreview)}>
             <Eye />
             Preview
@@ -95,7 +97,7 @@ export function App() {
       <footer className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 text-xs text-muted-foreground">
         <p>
           Markdown converts rich text to Markdown and back as you type. Paste from Google Docs, Word or the web, or write
-          Markdown. Everything runs in your browser and is saved only in its local storage.{" "}
+          Markdown. Everything runs in your browser and is saved only in its local storage. Share links hold the document in the link itself, so nothing is uploaded.{" "}
           <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-foreground">
             View on GitHub
           </a>
